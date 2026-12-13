@@ -48,7 +48,7 @@ history = pd.read_parquet(
     columns=['user_id', 'item_id', 'event_type', 'event_time_offset_us']
 )
 
-
+#Приводим данные к другому типу для экономии памяти
 history['user_id'] = history['user_id'].astype('int32')
 history['item_id'] = history['item_id'].astype('int32')
 history['event_type'] = history['event_type'].astype('category')
@@ -105,7 +105,7 @@ contacts_full = contacts_full[contacts_full['event_type'] == 'first_text_message
 contacts_dict = contacts_full.groupby('user_id')['item_id'].apply(set).to_dict()
 print("Контакты загружены.")
 
-
+#Используем также локальную популярность айтемов
 history_filtered['mc_rg'] = history_filtered['item_id'].map(
     lambda x: str(item_to_meta[x]['microcat_id']) + "_" + str(item_to_meta[x]['region_id']) if x in item_to_meta else None
 )
